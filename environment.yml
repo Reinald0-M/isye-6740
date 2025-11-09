@@ -1,0 +1,20 @@
+name: isye-6740
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.11
+  - numpy
+  - pandas
+  - matplotlib
+  - pytorch
+  - torchvision
+  - torchaudio
+  - scikit-learn
+  - jupyter
+  - ipykernel
+  - pip
+  - pip:
+    - torch-geometric  # For GNN operations
+    - openpyxl  # For reading Excel files
