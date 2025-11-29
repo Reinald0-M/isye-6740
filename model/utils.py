@@ -178,7 +178,16 @@ def load_checkpoint(
     map_location: Optional[str] = None,
 ) -> int:
     ckpt = torch.load(path, map_location=map_location or "cpu")
-    model.load_state_dict(ckpt["model_state"], strict=True)
+    # Load state dict leniently to tolerate small API/name changes in decoder
+    state_dict = ckpt["model_state"]
+    load_res = model.load_state_dict(state_dict, strict=False)
+    if isinstance(load_res, dict):
+        missing = load_res.get('missing_keys', [])
+        unexpected = load_res.get('unexpected_keys', [])
+        if missing:
+            print(f"[utils] Warning: missing keys when loading checkpoint: {missing}")
+        if unexpected:
+            print(f"[utils] Warning: unexpected keys in checkpoint: {unexpected}")
     if optimizer is not None and "optim_state" in ckpt:
         optimizer.load_state_dict(ckpt["optim_state"])
     epoch = int(ckpt.get("epoch", 0))

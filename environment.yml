@@ -12,6 +12,8 @@ dependencies:
   - torchvision
   - torchaudio
   - scikit-learn
+  - scipy
+  - joblib
   - jupyter
   - ipykernel
   - pip
